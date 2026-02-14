@@ -1,6 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
-from datetime import datetime, timedelta
+from datetime import datetime
 import os
 
 URL = "https://bonjourlafuite.eu.org/"
@@ -10,7 +10,7 @@ response = requests.get(URL, headers={"User-Agent": "Mozilla/5.0"})
 response.encoding = "utf-8"
 soup = BeautifulSoup(response.content, "html.parser")
 
-today = (datetime.now() - timedelta(days=1)).date()
+today = datetime.now().date()
 
 entries = soup.find_all("div", class_="timeline-entry")
 
