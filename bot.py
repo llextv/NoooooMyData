@@ -1,9 +1,10 @@
 import requests
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
+import os
 
 URL = "https://bonjourlafuite.eu.org/"
-WEBHOOK_URL = "https://discord.com/api/webhooks/1472293720702451877/oxt0FZtWxHCAleoPCrSM0Lu3CWaARBMyeNcCkiKt5riBG-rzTYtWAVHa_LR3UfoRgeyT"
+WEBHOOK_URL = os.getenv("WEBHOOK_URL")
 
 response = requests.get(URL, headers={"User-Agent": "Mozilla/5.0"})
 response.encoding = "utf-8"
