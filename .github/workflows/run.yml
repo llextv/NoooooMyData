@@ -2,7 +2,7 @@ name: Run Leak Bot Daily
 
 on:
   schedule:
-    - cron: '0 0 * * *' 
+    - cron: '50 23 * * *' 
   workflow_dispatch:      
 
 jobs:
