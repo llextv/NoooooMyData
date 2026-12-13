@@ -2,7 +2,7 @@ name: Run Leak Bot Daily
 
 on:
   schedule:
-    - cron: '30 11 * * *' 
+    - cron: '50 23 * * *' 
   workflow_dispatch:      
 
 jobs:
@@ -26,4 +26,4 @@ jobs:
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: |
-          python script.py
+          python bot.py
