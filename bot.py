@@ -2,7 +2,9 @@ import requests
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 import os
+from dotenv import load_dotenv
 
+load_dotenv()
 URL = "https://bonjourlafuite.eu.org/"
 WEBHOOK_URL = os.getenv("WEBHOOK_URL")
 
@@ -24,7 +26,7 @@ for entry in entries:
     if not datetime_attr:
         continue
 
-    entry_date = datetime.strptime(datetime_attr[:15], "%a %b %d %Y").date()
+    entry_date = datetime.strptime(datetime_attr[:15], '%Y-%m-%d').date()
 
     if entry_date == today:
 
@@ -90,7 +92,6 @@ for entry in entries:
 
         embeds.append(main_embed)
 
-        # Un embed par image
         for img in images:
             embeds.append({
                 "image": {
